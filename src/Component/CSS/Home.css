@@ -1,0 +1,199 @@
+/* Home.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    /* Helps with consistent responsive sizing */
+    font-size: 16px;
+  }
+  
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #ffffff; /* ✅ full white background */
+    min-height: 100vh;
+    color: #2d3748;
+  }
+  
+  
+  /* ✅ MAIN WRAPPER */
+  .container {
+    /* Better “Mac” responsiveness: centered and fluid */
+    width: min(92vw, 680px);
+    margin: clamp(18px, 4vh, 48px) auto;
+    padding: 0 clamp(12px, 3vw, 22px);
+  }
+  
+  /* ✅ FLUID TITLE */
+  h1 {
+    text-align: center;
+    color: #2c5282;
+    margin-bottom: clamp(18px, 3vh, 32px);
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  /* ✅ CARD */
+  form {
+    background: white;
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 32px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: clamp(18px, 3vh, 40px);
+    border: 1px solid #e2e8f0;
+  }
+  
+  /* ✅ INPUTS ROW */
+  .input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+  }
+  
+  /* ✅ INPUTS */
+  input {
+    flex: 1;
+    min-width: 0; /* important so flex items can shrink */
+    padding: 14px 16px;
+    border: 1px solid #cbd5e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+  }
+  
+  /* ✅ BUTTON */
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    max-width: 220px;
+  
+    background: #4299e1;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  
+  button:hover {
+    background: #3182ce;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.25);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  /* ✅ LIST CARD */
+  .expenses-list {
+    background: white;
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 32px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+  }
+  
+  .expenses-list h2 {
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    color: #4a5568;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #edf2f7;
+  }
+  
+  ul {
+    list-style: none;
+  }
+  
+  /* ✅ LIST ITEMS */
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 1.05rem;
+  }
+  
+  /* Long titles won't break layout */
+  li span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  
+  li:last-child {
+    border-bottom: none;
+  }
+  
+  .amount {
+    font-weight: 600;
+    color: #2f855a;
+    min-width: 110px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  
+  /* ✅ EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    color: #718096;
+    padding: 3rem 1rem;
+    font-size: 1.1rem;
+  }
+  
+  /* ==============================
+     ✅ RESPONSIVE BREAKPOINTS
+     ============================== */
+  
+  /* Tablets / small laptops */
+  @media (max-width: 768px) {
+    .input-group {
+      flex-direction: column;
+    }
+  
+    button {
+      max-width: none;
+    }
+  }
+  
+  /* Phones */
+  @media (max-width: 480px) {
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .amount {
+      width: 100%;
+      text-align: left;
+      min-width: 0;
+    }
+  
+    /* Disable hover “jump effect” on touch screens */
+    button:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  
